@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS3 Filters and Borders — Imitation Assignment</title>
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+h2 {
+    color: #555;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* ============================================================
+   1. STAGE + "PRESENTING"
+   - Div has relative positioning (the containing block)
+   - "Presenting" has absolute positioning (stays on the stage)
+   - Image has the blur filter applied ONLY to the image
+   - Text gets color, size, location, and text-shadow
+   ============================================================ */
+.stage-container {
+    position: relative;          /* Parent div: relative positioning */
+    width: 600px;
+    max-width: 100%;
+}
+
+.stage-img {
+    filter: blur(4px);           /* Blur filter on the image only */
+    width: 100%;
+    display: block;
+}
+
+.presenting {
+    position: absolute;          /* Text: absolute positioning within div */
+    top: 40%;                    /* Location on the stage */
+    left: 30%;
+    color: #ffffff;              /* Text color */
+    font-size: 48px;             /* Text size */
+    font-weight: bold;
+    text-shadow: 3px 3px 8px #000000;  /* Text shadow */
+}
+
+/* ============================================================
+   2. BUTTERFLY
+   - invert filter
+   - border-radius on top-left and bottom-right corners ONLY
+   ============================================================ */
+.butterfly {
+    filter: invert(100%);
+    border-radius: 75px 0 75px 0;   /* TL TR BR BL: top-left & bottom-right rounded */
+    width: 400px;
+    max-width: 100%;
+}
+
+/* ============================================================
+   3. DINOSAUR
+   - hue-rotate filter
+   - drop shadow filter
+   ============================================================ */
+.dinosaur {
+    filter: hue-rotate(90deg) drop-shadow(8px 8px 10px rgba(0,0,0,0.6));
+    width: 400px;
+    max-width: 100%;
+}
+
+/* ============================================================
+   4. SEAGULL
+   - background-image: linear-gradient
+   - box-shadow
+   ============================================================ */
+.seagull-wrapper {
+    background-image: linear-gradient(to bottom right, #87ceeb, #ffd89b);
+    padding: 15px;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+    display: inline-block;
+}
+
+.seagull {
+    width: 400px;
+    max-width: 100%;
+    display: block;
+}
+
+/* ============================================================
+   5. PENGUIN
+   - sepia filter
+   - border-radius to create an OVAL image
+   ============================================================ */
+.penguin {
+    filter: sepia(100%);
+    border-radius: 50%;             /* 50% makes it an oval/ellipse */
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    max-width: 100%;
+}
+
+/* ============================================================
+   6. FOOTBALL FIELD
+   - tic-tac-toe border using border-image
+   - grayscale filter
+   ============================================================ */
+.football-field {
+    border: 15px solid transparent;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #000000 0px, #000000 10px,
+        #ffffff 10px, #ffffff 20px
+    ) 30;                            /* tic-tac-toe style striped border */
+    filter: grayscale(100%);
+    width: 400px;
+    max-width: 100%;
+}
+</style>
+</head>
+<body>
+
+<h1>CSS3 Filters and Borders — Imitation Assignment</h1>
+
+<!-- 1. STAGE + PRESENTING -->
+<h2>Stage — blur filter, relative/absolute positioning, text formatting</h2>
+<div class="stage-container">
+    <img src="stage.jpg" alt="Empty stage with red curtains" class="stage-img">
+    <div class="presenting">Presenting</div>
+</div>
+
+<!-- 2. BUTTERFLY -->
+<h2>Butterfly — invert filter, partial border-radius</h2>
+<img src="butterfly.jpg" alt="Butterfly on flower" class="butterfly">
+
+<!-- 3. DINOSAUR -->
+<h2>Dinosaur — hue-rotate and drop-shadow filters</h2>
+<img src="dinosaur.jpg" alt="T-Rex in the jungle" class="dinosaur">
+
+<!-- 4. SEAGULL -->
+<h2>Seagull — linear-gradient background, box-shadow</h2>
+<div class="seagull-wrapper">
+    <img src="seagull.jpg" alt="Seagull flying over the ocean" class="seagull">
+</div>
+
+<!-- 5. PENGUIN -->
+<h2>Penguin — sepia filter, oval border-radius</h2>
+<img src="penguin.jpg" alt="Penguin on ice" class="penguin">
+
+<!-- 6. FOOTBALL FIELD -->
+<h2>Football Field — border-image tic-tac-toe border, grayscale filter</h2>
+<img src="football.jpg" alt="American football field" class="football-field">
+
+</body>
+</html>
